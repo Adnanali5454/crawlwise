@@ -20,8 +20,57 @@ re-audits on a schedule, emails the report and publishes a score badge. Also run
 
 ---
 
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Crawlwise hero" width="100%">
+</p>
+
+### Demo video
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="Crawlwise demo: sites list, score history, and the audit report" width="88%"></a>
+  <br><sub>Screen recording (25 s). Click for the full-quality MP4. Signs in, opens a site, shows the audit history and drills into the latest report.</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="Crawlwise animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-sites.png"><img src="docs/assets/01-sites.png" alt="Sites"></a><br><b>Sites</b><br><sub>Every site you audit, with its latest score and the change since the previous audit.</sub></td><td width="50%"><a href="docs/assets/02-site-history.png"><img src="docs/assets/02-site-history.png" alt="Score over time"></a><br><b>Score over time</b><br><sub>Audit history shows the score moving as you fix issues (56 to 69 here).</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-report.png"><img src="docs/assets/03-report.png" alt="Audit report"></a><br><b>Audit report</b><br><sub>Score, per-category breakdown and site-wide findings.</sub></td><td width="50%"><a href="docs/assets/04-report-issues.png"><img src="docs/assets/04-report-issues.png" alt="Issues with fixes"></a><br><b>Issues with fixes</b><br><sub>Every check explains how to fix it and lists the pages affected.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/cli-01-audit.png"><img src="docs/assets/cli-01-audit.png" alt="Command line and CI"></a><br><b>Command line and CI</b><br><sub>The same crawler with no database: exits 1 when below your thresholds.</sub></td><td width="50%"><a href="docs/assets/06-badge.png"><img src="docs/assets/06-badge.png" alt="Public score badge"></a><br><b>Public score badge</b><br><sub>An SVG badge with the latest score for a README or status page.</sub></td></tr>
+</table>
+
+### How it works
+
+Add a URL and Crawlwise reads robots.txt and the sitemap, crawls politely, runs the checks on every page and rolls the results up into a score you can track, email, badge or gate a deploy on.
+
+```mermaid
+flowchart LR
+  A[Site URL] --> B[robots.txt + sitemap]
+  B --> C[Polite crawler<br/>concurrency + delay]
+  C --> D[45+ checks per page<br/>title, meta, content, images, social, technical]
+  D --> E[Site-wide findings<br/>duplicates, orphans, sitemap gaps]
+  E --> F[Score per page + site]
+  F --> G[(Postgres history)]
+  G --> H[Report + trend]
+  G --> I[Scheduled re-audit + email]
+  G --> J[Public score badge]
+  C -. same engine .-> K[CLI: npm run audit<br/>exit code for CI]
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). The audited site is a small dummy bakery site served locally (with some deliberate SEO problems that were fixed between the two audits), so the scores are for that demo site only. No SMTP server is configured, so no report emails were sent.</sub>
+
 ## Table of contents
 
+- [See it in action](#see-it-in-action)
 - [Why Crawlwise](#why-crawlwise)
 - [What you get](#what-you-get)
 - [How it works](#how-it-works)
