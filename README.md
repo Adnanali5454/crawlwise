@@ -154,6 +154,8 @@ flowchart LR
 
 ## Quick start
 
+New to this? Follow the [step-by-step guide](docs/STEP_BY_STEP.md). It starts from an empty computer.
+
 **Requirements:** Node.js 22+, PostgreSQL 14+ (16 recommended), or Docker.
 
 ```bash
